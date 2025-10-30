@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>A Markdown format for Project Management | Project Markdown (ProjMD)</title>
+<meta name="generator" content="Jekyll v3.9.0" />
+<meta property="og:title" content="A Markdown format for Project Management" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The Project Markdown (ProjMD) is a human-readable, text-based format for representing project management data. It uses markdown syntax extended with structured data blocks to capture all essential project information including tasks, resources, schedules, dependencies, and more." />
+<meta property="og:description" content="The Project Markdown (ProjMD) is a human-readable, text-based format for representing project management data. It uses markdown syntax extended with structured data blocks to capture all essential project information including tasks, resources, schedules, dependencies, and more." />
+<link rel="canonical" href="https://projmd.github.io/" />
+<meta property="og:url" content="https://projmd.github.io/" />
+<meta property="og:site_name" content="Project Markdown (ProjMD)" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="A Markdown format for Project Management" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"The Project Markdown (ProjMD) is a human-readable, text-based format for representing project management data. It uses markdown syntax extended with structured data blocks to capture all essential project information including tasks, resources, schedules, dependencies, and more.","headline":"A Markdown format for Project Management","name":"Project Markdown (ProjMD)","url":"https://projmd.github.io/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://projmd.github.io/feed.xml" title="Project Markdown (ProjMD)" /></head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Project Markdown (ProjMD)</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="https://raw.githubusercontent.com/sivarajd/ProjMD/main/ecommerce-project-example.proj.md" download="example.proj.md">Download Example File</a>
+        </div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <div class="home"><h1 class="page-heading">A Markdown format for Project Management</h1><h3 id="version-10">Version 1.0</h3>
+
+<h2 id="1-overview">1. Overview</h2>
+
+<p>The Project Markdown (ProjMD) is a human-readable, text-based format for representing project management data. It uses markdown syntax extended with structured data blocks to capture all essential project information including tasks, resources, schedules, dependencies, and more.</p>
+
+<h2 id="2-file-structure">2. File Structure</h2>
+
+<p>An ProjMD file consists of the following sections in order:</p>
+
+<ol>
+  <li><strong>Header</strong> (required) - Project metadata</li>
+  <li><strong>Configuration</strong> (optional) - Project settings and calendar</li>
+  <li><strong>Capabilities</strong> (optional) - Available skills and services</li>
+  <li><strong>Resources</strong> (optional) - Team members and material resources</li>
+  <li><strong>Tasks</strong> (required) - Work breakdown structure with hierarchical tasks</li>
+  <li><strong>Milestones</strong> (optional) - Key project milestones</li>
+  <li><strong>Dependencies</strong> (optional) - Task relationships</li>
+  <li><strong>Risks</strong> (optional) - Risk register</li>
+  <li><strong>Issues</strong> (optional) - Issue tracking</li>
+  <li><strong>Notes</strong> (optional) - Additional project documentation</li>
+</ol>
+
+<h2 id="3-syntax-specification">3. Syntax Specification</h2>
+
+<h3 id="31-header-section">3.1 Header Section</h3>
+
+<p>The header must be a YAML front matter block at the beginning of the file:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">project</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">string (required)</span>
+  <span class="na">id</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">version</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">description</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">start_date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (required)</span>
+  <span class="na">end_date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>
+  <span class="na">status</span><span class="pi">:</span> <span class="s">enum [planning, active, on_hold, completed, cancelled] (required)</span>
+  <span class="na">priority</span><span class="pi">:</span> <span class="s">enum [low, medium, high, critical] (optional)</span>
+  <span class="na">owner</span><span class="pi">:</span> <span class="s">string (required)</span>
+  <span class="na">created</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>
+  <span class="na">modified</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>
+  <span class="na">tags</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">string</span><span class="pi">]</span> <span class="s">(optional)</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<h3 id="32-configuration-section">3.2 Configuration Section</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Configuration</span>
+
+<span class="na">hours_per_day</span><span class="pi">:</span> <span class="m">8</span>  <span class="c1"># Explicit hours per working day (required for duration calculations)</span>
+
+<span class="na">default_calendar</span><span class="pi">:</span> <span class="s">project_calendar</span>  <span class="c1"># Reference to default calendar (optional, defaults to project_calendar)</span>
+
+<span class="na">calendars</span><span class="pi">:</span>  <span class="c1"># Multiple calendar definitions (optional)</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">project_calendar</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Project Calendar</span>
+    <span class="na">working_days</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">mon</span><span class="pi">,</span> <span class="nv">tue</span><span class="pi">,</span> <span class="nv">wed</span><span class="pi">,</span> <span class="nv">thu</span><span class="pi">,</span> <span class="nv">fri</span><span class="pi">]</span>
+    <span class="na">holidays</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">string</span>
+    <span class="na">working_hours</span><span class="pi">:</span>
+      <span class="na">start</span><span class="pi">:</span> <span class="s">HH:MM</span>
+      <span class="na">end</span><span class="pi">:</span> <span class="s">HH:MM</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">shift_calendar</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Shift Calendar</span>
+    <span class="na">working_days</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">mon</span><span class="pi">,</span> <span class="nv">tue</span><span class="pi">,</span> <span class="nv">wed</span><span class="pi">,</span> <span class="nv">thu</span><span class="pi">,</span> <span class="nv">fri</span><span class="pi">,</span> <span class="nv">sat</span><span class="pi">]</span>
+    <span class="na">working_hours</span><span class="pi">:</span>
+      <span class="na">start</span><span class="pi">:</span> <span class="s">HH:MM</span>
+      <span class="na">end</span><span class="pi">:</span> <span class="s">HH:MM</span>
+
+<span class="c1"># Simplified calendar format (for backward compatibility)</span>
+<span class="na">calendar</span><span class="pi">:</span>
+  <span class="na">working_days</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">mon</span><span class="pi">,</span> <span class="nv">tue</span><span class="pi">,</span> <span class="nv">wed</span><span class="pi">,</span> <span class="nv">thu</span><span class="pi">,</span> <span class="nv">fri</span><span class="pi">]</span>  <span class="c1"># Default working days</span>
+  <span class="na">holidays</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">working_hours</span><span class="pi">:</span>
+    <span class="na">start</span><span class="pi">:</span> <span class="s">HH:MM</span>
+    <span class="na">end</span><span class="pi">:</span> <span class="s">HH:MM</span>
+
+<span class="na">currency</span><span class="pi">:</span> <span class="s">USD</span>  <span class="c1"># Three-letter currency code</span>
+<span class="na">time_unit</span><span class="pi">:</span> <span class="s">hours</span>  <span class="c1"># hours, days, weeks</span>
+
+<span class="na">resource_leveling</span><span class="pi">:</span>
+  <span class="na">enabled</span><span class="pi">:</span> <span class="s">boolean (optional, default</span><span class="err">:</span> <span class="no">false</span><span class="s">)</span>
+  <span class="na">method</span><span class="pi">:</span> <span class="s">automatic|manual (optional, default</span><span class="err">:</span> <span class="s">manual)</span>
+  <span class="na">preserve_constraints</span><span class="pi">:</span> <span class="s">boolean (optional, default</span><span class="err">:</span> <span class="no">true</span><span class="s">)</span>
+</code></pre></div></div>
+
+<p><strong>Configuration Fields:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">hours_per_day</code> (required): Explicitly defines hours per working day for duration/effort calculations. Default is 8 hours.</li>
+  <li><code class="language-plaintext highlighter-rouge">default_calendar</code>: ID of calendar to use when resource/task doesn’t specify calendar. Defaults to “project_calendar”.</li>
+  <li><code class="language-plaintext highlighter-rouge">calendars</code>: Array of calendar definitions with IDs for multi-calendar support</li>
+  <li><code class="language-plaintext highlighter-rouge">resource_leveling</code>: Configuration for resource leveling algorithm</li>
+</ul>
+
+<h3 id="33-capabilities-section">3.3 Capabilities Section</h3>
+
+<p>Capabilities define the skills, expertise, tools, and services available from resources. They enable matching resources to tasks and identifying capability gaps.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Capabilities</span>
+
+<span class="c1">### Capability Definitions</span>
+
+<span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">capability_id</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">string (required)</span>
+  <span class="na">category</span><span class="pi">:</span> <span class="s">string (required)</span>
+  <span class="na">type</span><span class="pi">:</span> <span class="s">human|material|both (required)</span>
+  <span class="na">description</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">proficiency_levels</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">string</span><span class="pi">]</span> <span class="na">(for type</span><span class="pi">:</span> <span class="s">human or both)</span>
+  <span class="na">scaling</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">string</span><span class="pi">]</span> <span class="na">(for type</span><span class="pi">:</span> <span class="s">material or both)</span>
+</code></pre></div></div>
+
+<p><strong>Human Capabilities</strong> - Skills and expertise possessed by team members:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">type: human</code></li>
+  <li><code class="language-plaintext highlighter-rouge">proficiency_levels</code> defines allowed proficiency levels (e.g., [basic, intermediate, advanced, expert])</li>
+  <li>Used to match team members to tasks based on required expertise</li>
+</ul>
+
+<p><strong>Material Capabilities</strong> - Services and tools provided by material resources:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">type: material</code></li>
+  <li><code class="language-plaintext highlighter-rouge">scaling</code> defines capacity/tier levels (e.g., [basic, standard, premium] or [small, medium, large, enterprise])</li>
+  <li>Used to ensure required infrastructure/services are available</li>
+</ul>
+
+<p><strong>Dual Capabilities</strong> - Can be both human and material:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">type: both</code></li>
+  <li>Example: “Database Management” could be a DBA skill or a managed database service</li>
+</ul>
+
+<h3 id="34-resources-section">3.4 Resources Section</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Resources</span>
+
+<span class="c1">### Team Resources</span>
+<span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">resource_id</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">role</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">email</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">rate</span><span class="pi">:</span> <span class="s">number (optional)</span>
+  <span class="na">rate_type</span><span class="pi">:</span> <span class="s">hour|day|week|month (optional)</span>
+  <span class="na">availability</span><span class="pi">:</span> <span class="s">percentage (0-100)</span>
+  <span class="na">skills</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">string</span><span class="pi">]</span> <span class="s">(optional)</span>
+  <span class="na">capabilities</span><span class="pi">:</span> <span class="s">(optional)</span>  <span class="c1"># Map of capability_id: proficiency_level</span>
+    <span class="na">capability_id_1</span><span class="pi">:</span> <span class="s">proficiency_level</span>
+    <span class="na">capability_id_2</span><span class="pi">:</span> <span class="s">proficiency_level</span>
+  <span class="na">calendar</span><span class="pi">:</span> <span class="s">calendar_id (optional)</span>  <span class="c1"># Reference to calendar definition</span>
+  <span class="na">cost_account_code</span><span class="pi">:</span> <span class="s">string (optional)</span>  <span class="c1"># Financial cost code (e.g., "1.2.3.4")</span>
+  <span class="na">can_be_leveled</span><span class="pi">:</span> <span class="s">boolean (optional, default</span><span class="err">:</span> <span class="no">true</span><span class="s">)</span>  <span class="c1"># Can participate in resource leveling</span>
+
+<span class="c1">### Material Resources</span>
+<span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">material_id</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">type</span><span class="pi">:</span> <span class="s">material</span>
+  <span class="na">unit</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">cost_per_unit</span><span class="pi">:</span> <span class="s">number</span>
+  <span class="na">quantity_available</span><span class="pi">:</span> <span class="s">number (optional)</span>
+  <span class="na">cost_account_code</span><span class="pi">:</span> <span class="s">string (optional)</span>  <span class="c1"># Financial cost code</span>
+  <span class="na">capabilities</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">capability_id</span><span class="pi">]</span> <span class="s">(optional)</span>  <span class="c1"># List of provided capabilities</span>
+</code></pre></div></div>
+
+<p><strong>Team Resources:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">calendar</code>: Optional reference to calendar ID (from calendars section). Uses default_calendar if not specified.</li>
+  <li><code class="language-plaintext highlighter-rouge">cost_account_code</code>: Optional financial code for cost rollup (format: organization-specific)</li>
+  <li><code class="language-plaintext highlighter-rouge">can_be_leveled</code>: Whether resource can be auto-leveled (resource leveling setting)</li>
+</ul>
+
+<p><strong>Material Resources:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">cost_account_code</code>: Optional financial code for cost tracking</li>
+  <li><code class="language-plaintext highlighter-rouge">capabilities</code>: List of capability IDs this resource provides</li>
+</ul>
+
+<h3 id="35-tasks-section">3.5 Tasks Section</h3>
+
+<p>Tasks use markdown heading levels to indicate hierarchy. Each task can have metadata in YAML format:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Tasks</span>
+
+<span class="gu">### 1. Task Level 1</span>
+<span class="p">```</span><span class="nl">yaml
+</span><span class="na">id</span><span class="pi">:</span> <span class="s">task_001 (optional)</span>
+<span class="na">duration</span><span class="pi">:</span> <span class="s">5d</span>  <span class="c1"># Number followed by h/d/w/m</span>
+<span class="na">start</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>
+<span class="na">end</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>
+<span class="na">progress</span><span class="pi">:</span> <span class="s">0-100 (optional)</span>
+<span class="na">priority</span><span class="pi">:</span> <span class="s">low|medium|high|critical (optional)</span>
+<span class="na">assigned_to</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">resource_id</span><span class="pi">]</span> <span class="s">(optional)</span>
+<span class="na">effort</span><span class="pi">:</span> <span class="s">number + unit (optional)</span>
+<span class="na">cost</span><span class="pi">:</span> <span class="s">number (optional)</span>  <span class="c1"># Actual/current cost</span>
+<span class="na">planned_cost</span><span class="pi">:</span> <span class="s">number (optional)</span>  <span class="c1"># Baseline/budgeted cost</span>
+<span class="na">baseline_start</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>  <span class="c1"># Planned start date</span>
+<span class="na">baseline_end</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>  <span class="c1"># Planned end date</span>
+<span class="na">baseline_duration</span><span class="pi">:</span> <span class="s">duration (optional)</span>  <span class="c1"># Planned duration</span>
+<span class="na">earned_value</span><span class="pi">:</span> <span class="s">number (optional)</span>  <span class="c1"># Budgeted cost of work performed</span>
+<span class="na">status</span><span class="pi">:</span> <span class="s">not_started|in_progress|completed|blocked (optional)</span>
+<span class="na">calendar</span><span class="pi">:</span> <span class="s">calendar_id (optional)</span>  <span class="c1"># Task-specific calendar (overrides resource calendar)</span>
+<span class="na">can_level</span><span class="pi">:</span> <span class="s">boolean (optional, default</span><span class="err">:</span> <span class="no">true</span><span class="s">)</span>  <span class="c1"># Allow resource leveling on this task</span>
+<span class="na">leveling_delay</span><span class="pi">:</span> <span class="s">duration (optional)</span>  <span class="c1"># Delay imposed by resource leveling</span>
+<span class="na">required_capabilities</span><span class="pi">:</span> <span class="s">(optional)</span>  <span class="c1"># Map of capability_id: min_proficiency_level</span>
+  <span class="na">capability_id_1</span><span class="pi">:</span> <span class="s">proficiency_level</span>
+  <span class="na">capability_id_2</span><span class="pi">:</span> <span class="s">proficiency_level</span>
+<span class="na">required_material_capabilities</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">capability_id</span><span class="pi">]</span> <span class="s">(optional)</span>  <span class="c1"># List of required material capabilities</span>
+</code></pre></div></div>
+
+<p><strong>Cost Tracking Fields:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">cost</code>: Actual cost incurred (updates as task progresses)</li>
+  <li><code class="language-plaintext highlighter-rouge">planned_cost</code>: Baseline/budgeted cost for the task</li>
+  <li><code class="language-plaintext highlighter-rouge">baseline_start</code>: Original planned start date</li>
+  <li><code class="language-plaintext highlighter-rouge">baseline_end</code>: Original planned end date</li>
+  <li><code class="language-plaintext highlighter-rouge">baseline_duration</code>: Original planned duration</li>
+  <li><code class="language-plaintext highlighter-rouge">earned_value</code>: Budgeted cost of work performed (BCWP) for EV analysis</li>
+</ul>
+
+<p><strong>Scheduling Fields:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">calendar</code>: Task-specific calendar ID (overrides resource calendars). Uses default_calendar if not specified.</li>
+  <li><code class="language-plaintext highlighter-rouge">can_level</code>: Whether this task participates in resource leveling</li>
+  <li><code class="language-plaintext highlighter-rouge">leveling_delay</code>: Delay applied by resource leveling algorithm</li>
+</ul>
+
+<p><strong>required_capabilities:</strong></p>
+<ul>
+  <li>Specifies human resource capabilities needed to complete the task</li>
+  <li>Format: <code class="language-plaintext highlighter-rouge">capability_id: min_proficiency_level</code></li>
+  <li>Resources assigned to task must have &gt;= proficiency level</li>
+  <li>Example: <code class="language-plaintext highlighter-rouge">java-development: advanced</code> means assigned resources must have at least advanced Java skills</li>
+</ul>
+
+<p><strong>required_material_capabilities:</strong></p>
+<ul>
+  <li>Specifies material resources/services needed for the task</li>
+  <li>Format: simple list of capability IDs</li>
+  <li>Used to ensure infrastructure/services are allocated or available</li>
+  <li>Example: <code class="language-plaintext highlighter-rouge">[cloud-computing, ssl-certificates]</code></li>
+</ul>
+
+<p><strong>Task level hierarchy:</strong></p>
+
+<p>Subtasks can be added by specifying lower level markup headings:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">#### 1.1 Task Level 2</span>
+id: task_002
+duration: 2d
+assigned_to: [john_doe, jane_smith]
+
+<span class="gu">##### 1.1.1 Task Level 3</span>
+id: task_003
+duration: 8h
+
+<span class="gu">###### 1.1.1.1 Task Level 4</span>
+id: task_004
+duration: 4h
+</code></pre></div></div>
+
+<h3 id="36-milestones-section">3.6 Milestones Section</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Milestones</span>
+
+<span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD</span>
+  <span class="na">description</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">status</span><span class="pi">:</span> <span class="s">pending|achieved|missed</span>
+  <span class="na">linked_tasks</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">task_id</span><span class="pi">]</span> <span class="s">(optional)</span>
+</code></pre></div></div>
+
+<h3 id="37-dependencies-section">3.7 Dependencies Section</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Dependencies</span>
+
+task_id -&gt; task_id  # Finish-to-Start (default)
+task_id -FS-&gt; task_id  # Finish-to-Start (explicit)
+task_id -FF-&gt; task_id  # Finish-to-Finish
+task_id -SS-&gt; task_id  # Start-to-Start
+task_id -SF-&gt; task_id  # Start-to-Finish
+task_id -FS:5d-&gt; task_id  # With lag time
+task_id -FS:-2d-&gt; task_id  # With lead time
+</code></pre></div></div>
+
+<h3 id="38-risks-section">3.8 Risks Section</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Risks</span>
+
+<span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">risk_001</span>
+  <span class="na">description</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">probability</span><span class="pi">:</span> <span class="s">low|medium|high</span>
+  <span class="na">impact</span><span class="pi">:</span> <span class="s">low|medium|high</span>
+  <span class="na">category</span><span class="pi">:</span> <span class="s">technical|schedule|budget|resource|external</span>
+  <span class="na">status</span><span class="pi">:</span> <span class="s">identified|analyzing|mitigating|closed</span>
+  <span class="na">owner</span><span class="pi">:</span> <span class="s">resource_id</span>
+  <span class="na">mitigation</span><span class="pi">:</span> <span class="s">string (optional)</span>
+  <span class="na">contingency</span><span class="pi">:</span> <span class="s">string (optional)</span>
+</code></pre></div></div>
+
+<h3 id="39-issues-section">3.9 Issues Section</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">## Issues</span>
+
+<span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">issue_001</span>
+  <span class="na">title</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">description</span><span class="pi">:</span> <span class="s">string</span>
+  <span class="na">severity</span><span class="pi">:</span> <span class="s">low|medium|high|critical</span>
+  <span class="na">status</span><span class="pi">:</span> <span class="s">open|in_progress|resolved|closed</span>
+  <span class="na">assigned_to</span><span class="pi">:</span> <span class="s">resource_id</span>
+  <span class="na">created_date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD</span>
+  <span class="na">due_date</span><span class="pi">:</span> <span class="s">YYYY-MM-DD (optional)</span>
+  <span class="na">resolution</span><span class="pi">:</span> <span class="s">string (optional)</span>
+</code></pre></div></div>
+
+<h3 id="310-notes-section">3.10 Notes Section</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## Notes</span>
+
+<span class="gu">### Section Title</span>
+Free-form markdown content...
+</code></pre></div></div>
+
+<h2 id="4-data-types-and-formats">4. Data Types and Formats</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Format</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Date</td>
+      <td>YYYY-MM-DD</td>
+      <td>2024-03-15</td>
+    </tr>
+    <tr>
+      <td>Time</td>
+      <td>HH:MM</td>
+      <td>09:30</td>
+    </tr>
+    <tr>
+      <td>Duration</td>
+      <td>number + unit</td>
+      <td>5d, 8h, 2w, 1m</td>
+    </tr>
+    <tr>
+      <td>Percentage</td>
+      <td>0-100</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>Currency</td>
+      <td>number</td>
+      <td>1500.00</td>
+    </tr>
+    <tr>
+      <td>ID</td>
+      <td>alphanumeric + underscore</td>
+      <td>task_001, res_john</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="duration-units">Duration Units:</h3>
+<ul>
+  <li>h = hours</li>
+  <li>d = days</li>
+  <li>w = weeks</li>
+  <li>m = months</li>
+</ul>
+
+<h2 id="5-validation-rules">5. Validation Rules</h2>
+
+<ol>
+  <li>Task IDs must be unique within the project</li>
+  <li>Resource IDs must be unique within the project</li>
+  <li>Capability IDs must be unique within the project</li>
+  <li>Dependencies must reference existing task IDs</li>
+  <li>Dates must be in ISO 8601 format (YYYY-MM-DD)</li>
+  <li>Progress values must be between 0 and 100</li>
+  <li>Availability values must be between 0 and 100</li>
+  <li>Duration must be positive numbers</li>
+  <li>Task hierarchy is determined by heading levels (###, ####, etc.)</li>
+  <li>required_capabilities must reference capability IDs defined in Capabilities section</li>
+  <li>required_material_capabilities must reference capability IDs with type: material or both</li>
+  <li>Proficiency levels in resources must match those defined in capability definitions</li>
+  <li>Resource capability proficiency must be &gt;= required capability proficiency for task assignment to be valid</li>
+</ol>
+
+<h2 id="6-file-extension">6. File Extension</h2>
+
+<p>ProjMD files should use the <code class="language-plaintext highlighter-rouge">.proj.md</code> extension to distinguish them from regular markdown files while maintaining markdown compatibility.</p>
+
+<h2 id="7-parsing-guidelines">7. Parsing Guidelines</h2>
+
+<ol>
+  <li>Preserve heading hierarchy for task structure</li>
+  <li>YAML blocks are optional for tasks but recommended</li>
+  <li>Empty lines between sections are ignored</li>
+  <li>Comments can be added using HTML comment syntax: <code class="language-plaintext highlighter-rouge">&lt;!-- comment --&gt;</code></li>
+  <li>Unknown properties in YAML blocks should be preserved</li>
+  <li>Task numbering (1., 1.1, etc.) is optional and for human readability</li>
+</ol>
+
+<h2 id="8-compatibility">8. Compatibility</h2>
+
+<p>ProjMD files are valid markdown files and can be:</p>
+<ul>
+  <li>Viewed in any markdown viewer</li>
+  <li>Edited in any text editor</li>
+  <li>Version controlled with Git</li>
+  <li>Converted to HTML for reporting</li>
+  <li>Processed by standard markdown parsers</li>
+</ul>
+
+<h2 id="9-capabilities-system">9. Capabilities System</h2>
+
+<h3 id="91-overview">9.1 Overview</h3>
+
+<p>The Capabilities system enables matching resources (human and material) to tasks based on required skills and services. It supports:</p>
+
+<ol>
+  <li><strong>Resource Matching</strong>: Match team members to tasks based on their expertise</li>
+  <li><strong>Cost Estimation</strong>: Calculate project costs using capability-based resource allocation</li>
+  <li><strong>Gap Analysis</strong>: Identify missing capabilities before project execution</li>
+  <li><strong>Auto-Assignment</strong>: Support for automated resource allocation based on capability matching</li>
+</ol>
+
+<h3 id="92-capability-types">9.2 Capability Types</h3>
+
+<p><strong>Human Capabilities:</strong></p>
+<ul>
+  <li>Represent skills and expertise possessed by team members</li>
+  <li>Include proficiency levels (basic, intermediate, advanced, expert)</li>
+  <li>Examples: Java Development, React Frontend, Project Management</li>
+  <li>Team members provide these capabilities</li>
+</ul>
+
+<p><strong>Material Capabilities:</strong></p>
+<ul>
+  <li>Represent services, tools, and infrastructure provided by material resources</li>
+  <li>Include scaling/tier levels (e.g., basic, standard, premium or small, medium, large, enterprise)</li>
+  <li>Examples: Cloud Computing, SSL Certificates, APM Monitoring</li>
+  <li>Material resources provide these capabilities</li>
+</ul>
+
+<p><strong>Dual Capabilities:</strong></p>
+<ul>
+  <li>Can be provided by both human and material resources</li>
+  <li>Example: “Backhoe Loader” will include both the machinary and operator</li>
+  <li>Type marked as <code class="language-plaintext highlighter-rouge">both</code></li>
+</ul>
+
+<h3 id="93-resource-to-capability-mapping">9.3 Resource-to-Capability Mapping</h3>
+
+<p><strong>Team Resources:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">capabilities</span><span class="pi">:</span>
+  <span class="na">java-development</span><span class="pi">:</span> <span class="s">expert</span>        <span class="c1"># Capability ID: Proficiency Level</span>
+  <span class="na">spring-boot</span><span class="pi">:</span> <span class="s">advanced</span>
+  <span class="na">kubernetes</span><span class="pi">:</span> <span class="s">intermediate</span>
+</code></pre></div></div>
+
+<p><strong>Material Resources:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">capabilities</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">cloud-computing</span>              <span class="c1"># Simple list of provided capability IDs</span>
+  <span class="pi">-</span> <span class="s">auto-scaling</span>
+  <span class="pi">-</span> <span class="s">database-hosting</span>
+</code></pre></div></div>
+
+<h3 id="94-task-to-capability-requirements">9.4 Task-to-Capability Requirements</h3>
+
+<p><strong>Human Capability Requirements:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">required_capabilities</span><span class="pi">:</span>
+  <span class="na">java-development</span><span class="pi">:</span> <span class="s">advanced</span>      <span class="c1"># Minimum proficiency required</span>
+  <span class="na">spring-boot</span><span class="pi">:</span> <span class="s">intermediate</span>
+</code></pre></div></div>
+
+<p>Meaning: This task requires team members with at least “advanced” Java skills and “intermediate” Spring Boot skills.</p>
+
+<p><strong>Material Capability Requirements:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">required_material_capabilities</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="s">cloud-computing</span>
+  <span class="pi">-</span> <span class="s">ssl-certificates</span>
+</code></pre></div></div>
+
+<p>Meaning: This task requires material resources providing cloud computing and SSL certificate services.</p>
+
+<h3 id="95-capability-matching-logic">9.5 Capability Matching Logic</h3>
+
+<ol>
+  <li><strong>Human Resource Matching:</strong>
+    <ul>
+      <li>For each required_capability, find resources with that capability ID</li>
+      <li>Verify resource proficiency &gt;= required proficiency level</li>
+      <li>Consider resource availability for task duration</li>
+    </ul>
+  </li>
+  <li><strong>Material Resource Matching:</strong>
+    <ul>
+      <li>For each required_material_capability, find material resources providing that capability</li>
+      <li>Verify quantity_available is sufficient</li>
+      <li>Consider material resource allocation timeline</li>
+    </ul>
+  </li>
+  <li><strong>Gap Analysis:</strong>
+    <ul>
+      <li>If no resource matches a required capability → capability gap exists</li>
+      <li>Action: Contract external resources, procure services, or train existing resources</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="96-use-cases">9.6 Use Cases</h3>
+
+<p><strong>Quotation Preparation:</strong></p>
+<ol>
+  <li>Define required_capabilities for all tasks</li>
+  <li>Match to available resources and their rates</li>
+  <li>Identify gaps requiring external resources with higher rates</li>
+  <li>Calculate total project cost with capability-based resource allocation</li>
+</ol>
+
+<p><strong>Project Execution Planning:</strong></p>
+<ol>
+  <li>At project start, use capability matching to auto-assign resources</li>
+  <li>Flag capability gaps requiring mitigation</li>
+  <li>Plan training or external hires for gaps</li>
+  <li>Verify material resource availability before execution</li>
+</ol>
+
+<p><strong>Resource Planning &amp; Allocation:</strong></p>
+<ol>
+  <li>Track team capabilities and availability</li>
+  <li>Identify over/under-utilized capabilities</li>
+  <li>Plan cross-training for critical capabilities</li>
+  <li>Manage material resource contracts/licenses</li>
+</ol>
+
+<h3 id="97-capability-definition-best-practices">9.7 Capability Definition Best Practices</h3>
+
+<ol>
+  <li><strong>Consistency:</strong> Use consistent capability IDs across all projects</li>
+  <li><strong>Granularity:</strong> Break down skills to meaningful levels (not too broad, not too specific)</li>
+  <li><strong>Categories:</strong> Organize capabilities into logical categories (Backend, Frontend, DevOps, etc.)</li>
+  <li><strong>Descriptions:</strong> Provide clear descriptions for each capability</li>
+  <li><strong>Proficiency Levels:</strong> Define consistent proficiency scales across human capabilities</li>
+  <li><strong>Scaling:</strong> Define meaningful scaling/tier options for material capabilities</li>
+</ol>
+
+<h2 id="10-enhanced-project-tracking-features">10. Enhanced Project Tracking Features</h2>
+
+<h3 id="101-baseline--planned-cost-tracking">10.1 Baseline &amp; Planned Cost Tracking</h3>
+
+<p>ProjMD introduces comprehensive baseline and planned cost tracking to enable variance analysis and project performance monitoring.</p>
+
+<p><strong>Cost Fields:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># At project level</span>
+<span class="na">project</span><span class="pi">:</span>
+  <span class="na">baseline_budget</span><span class="pi">:</span> <span class="s">number</span>  <span class="c1"># Total budgeted project cost</span>
+  <span class="na">planned_cost</span><span class="pi">:</span> <span class="s">number</span>     <span class="c1"># Planned cost (updates as plan changes)</span>
+
+<span class="c1"># At task level</span>
+<span class="na">tasks</span><span class="pi">:</span>
+  <span class="na">planned_cost</span><span class="pi">:</span> <span class="s">number</span>          <span class="c1"># Budgeted cost for this task</span>
+  <span class="na">baseline_start</span><span class="pi">:</span> <span class="s">YYYY-MM-DD</span>    <span class="c1"># Original planned start</span>
+  <span class="na">baseline_end</span><span class="pi">:</span> <span class="s">YYYY-MM-DD</span>      <span class="c1"># Original planned end</span>
+  <span class="na">baseline_duration</span><span class="pi">:</span> <span class="s">duration</span>   <span class="c1"># Original planned duration</span>
+  <span class="na">cost</span><span class="pi">:</span> <span class="s">number</span>                  <span class="c1"># Actual/current cost (as work progresses)</span>
+</code></pre></div></div>
+
+<p><strong>Use Cases:</strong></p>
+<ol>
+  <li><strong>Variance Analysis</strong>: Compare actual cost vs. planned cost</li>
+  <li><strong>Earned Value Management</strong>: Calculate BCWP (Budgeted Cost of Work Performed)</li>
+  <li><strong>Schedule Variance</strong>: Compare actual schedule vs. baseline</li>
+  <li><strong>Forecasting</strong>: Project final costs based on current progress</li>
+</ol>
+
+<p><strong>Calculation Rules:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Planned Cost = baseline value at project start</code></li>
+  <li><code class="language-plaintext highlighter-rouge">Actual Cost = costs incurred to date + remaining estimated cost</code></li>
+  <li><code class="language-plaintext highlighter-rouge">Cost Variance = Actual Cost - Planned Cost</code></li>
+  <li><code class="language-plaintext highlighter-rouge">Schedule Variance = Earned Value - Actual Cost</code></li>
+</ul>
+
+<h3 id="102-earned-value-management">10.2 Earned Value Management</h3>
+
+<p>Earned Value (EV) is the budgeted cost of work performed, enabling performance analysis.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">tasks</span><span class="pi">:</span>
+  <span class="na">earned_value</span><span class="pi">:</span> <span class="s">number</span>  <span class="c1"># BCWP for this task</span>
+</code></pre></div></div>
+
+<p><strong>Earned Value Calculations:</strong></p>
+<ul>
+  <li><strong>BCWS (Budgeted Cost of Work Scheduled)</strong>: Planned cost × Planned % Complete</li>
+  <li><strong>BCWP (Budgeted Cost of Work Performed)</strong>: Planned cost × Actual % Complete</li>
+  <li><strong>ACWP (Actual Cost of Work Performed)</strong>: Actual cost incurred</li>
+  <li><strong>Schedule Performance Index (SPI)</strong>: BCWP / BCWS</li>
+  <li><strong>Cost Performance Index (CPI)</strong>: BCWP / ACWP</li>
+  <li><strong>Estimate at Completion (EAC)</strong>: (Baseline Budget) / CPI</li>
+  <li><strong>Variance at Completion (VAC)</strong>: Baseline Budget - EAC</li>
+</ul>
+
+<p><strong>Project-Level EV:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">project</span><span class="pi">:</span>
+  <span class="na">baseline_budget</span><span class="pi">:</span> <span class="m">100000</span>
+  <span class="c1"># System calculates:</span>
+  <span class="c1"># - total_bcws: sum of all task BCWS</span>
+  <span class="c1"># - total_bcwp: sum of all task BCWP</span>
+  <span class="c1"># - total_acwp: sum of all task ACWP</span>
+  <span class="c1"># - schedule_variance: total_bcwp - total_bcws</span>
+  <span class="c1"># - cost_variance: total_bcwp - total_acwp</span>
+</code></pre></div></div>
+
+<h3 id="103-cost-account-codes-optional">10.3 Cost Account Codes (Optional)</h3>
+
+<p>For organizations using financial cost tracking, optional cost account codes enable cost rollup and financial reporting.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">resources</span><span class="pi">:</span>
+  <span class="na">cost_account_code</span><span class="pi">:</span> <span class="s2">"</span><span class="s">1.2.3.4"</span>  <span class="c1"># Hierarchical cost code</span>
+
+<span class="na">material_resources</span><span class="pi">:</span>
+  <span class="na">cost_account_code</span><span class="pi">:</span> <span class="s2">"</span><span class="s">1.2.4.1"</span>
+
+<span class="na">tasks</span><span class="pi">:</span>
+  <span class="c1"># Costs roll up to resource cost codes</span>
+</code></pre></div></div>
+
+<p><strong>Cost Account Code Format:</strong></p>
+<ul>
+  <li>Organization-specific hierarchical structure (e.g., “Department.Project.Phase.Activity”)</li>
+  <li>Used for cost rollup and financial reporting</li>
+  <li>Optional (only for organizations requiring it)</li>
+  <li>Can be specified at resource or task level</li>
+</ul>
+
+<p><strong>Cost Rollup:</strong></p>
+<ul>
+  <li>Task costs aggregate by assigned resource cost code</li>
+  <li>Resource costs aggregate by cost code hierarchy</li>
+  <li>Enables financial reporting by organizational unit</li>
+</ul>
+
+<h3 id="104-multiple-calendars">10.4 Multiple Calendars</h3>
+
+<p>ProjMD supports multiple project calendars for organizations with different shift patterns, regional offices, or specialized teams.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">configuration</span><span class="pi">:</span>
+  <span class="na">hours_per_day</span><span class="pi">:</span> <span class="m">8</span>              <span class="c1"># Standard working hours</span>
+
+  <span class="na">default_calendar</span><span class="pi">:</span> <span class="s">project_calendar</span>
+
+  <span class="na">calendars</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">project_calendar</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">Standard Project Calendar</span>
+      <span class="na">working_days</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">mon</span><span class="pi">,</span> <span class="nv">tue</span><span class="pi">,</span> <span class="nv">wed</span><span class="pi">,</span> <span class="nv">thu</span><span class="pi">,</span> <span class="nv">fri</span><span class="pi">]</span>
+      <span class="na">holidays</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">date</span><span class="pi">:</span> <span class="s">2024-12-25</span>
+          <span class="na">name</span><span class="pi">:</span> <span class="s">Christmas</span>
+      <span class="na">working_hours</span><span class="pi">:</span>
+        <span class="na">start</span><span class="pi">:</span> <span class="s">09:00</span>
+        <span class="na">end</span><span class="pi">:</span> <span class="s">17:00</span>
+
+    <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">shift_calendar</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">24/7 Operations</span>
+      <span class="na">working_days</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">mon</span><span class="pi">,</span> <span class="nv">tue</span><span class="pi">,</span> <span class="nv">wed</span><span class="pi">,</span> <span class="nv">thu</span><span class="pi">,</span> <span class="nv">fri</span><span class="pi">,</span> <span class="nv">sat</span><span class="pi">,</span> <span class="nv">sun</span><span class="pi">]</span>
+      <span class="na">working_hours</span><span class="pi">:</span>
+        <span class="na">start</span><span class="pi">:</span> <span class="s">00:00</span>
+        <span class="na">end</span><span class="pi">:</span> <span class="s">24:00</span>
+
+    <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">support_calendar</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">Support Team Calendar</span>
+      <span class="na">working_days</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">mon</span><span class="pi">,</span> <span class="nv">tue</span><span class="pi">,</span> <span class="nv">wed</span><span class="pi">,</span> <span class="nv">thu</span><span class="pi">,</span> <span class="nv">fri</span><span class="pi">,</span> <span class="nv">sat</span><span class="pi">]</span>
+      <span class="na">working_hours</span><span class="pi">:</span>
+        <span class="na">start</span><span class="pi">:</span> <span class="s">08:00</span>
+        <span class="na">end</span><span class="pi">:</span> <span class="s">20:00</span>
+</code></pre></div></div>
+
+<p><strong>Calendar Assignment:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">resources</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">john_d</span>
+    <span class="na">calendar</span><span class="pi">:</span> <span class="s">project_calendar</span>    <span class="c1"># Uses standard calendar</span>
+
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">support_team</span>
+    <span class="na">calendar</span><span class="pi">:</span> <span class="s">support_calendar</span>    <span class="c1"># Uses 6-day calendar</span>
+
+<span class="na">tasks</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">task_001</span>
+    <span class="na">calendar</span><span class="pi">:</span> <span class="s">shift_calendar</span>      <span class="c1"># Overrides resource calendar</span>
+</code></pre></div></div>
+
+<p><strong>Calendar Precedence:</strong></p>
+<ol>
+  <li>Task-specific calendar (if specified)</li>
+  <li>Resource-specific calendar (if specified)</li>
+  <li>Default calendar (from configuration)</li>
+  <li>Project calendar (fallback)</li>
+</ol>
+
+<p><strong>Date Calculations:</strong></p>
+<ul>
+  <li>Task duration calculated using assigned calendar</li>
+  <li>Resource availability calculated using assigned calendar</li>
+  <li>Holidays excluded from working day counts</li>
+  <li>Shift hours used for effort-to-duration conversions</li>
+</ul>
+
+<h3 id="105-explicit-hours-per-day">10.5 Explicit Hours Per Day</h3>
+
+<p>ProjMD requires explicit <code class="language-plaintext highlighter-rouge">hours_per_day</code> definition to eliminate ambiguity in duration/effort calculations.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">configuration</span><span class="pi">:</span>
+  <span class="na">hours_per_day</span><span class="pi">:</span> <span class="m">8</span>  <span class="c1"># Standard 8-hour working day (required)</span>
+</code></pre></div></div>
+
+<p><strong>Impact on Calculations:</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Duration (days) = Effort (hours) / hours_per_day
+Example: 40 hours / 8 hours_per_day = 5 days
+</code></pre></div></div>
+
+<p><strong>Why Required:</strong></p>
+<ul>
+  <li>Different organizations use 6, 8, 9, 10-hour days</li>
+  <li>Affects all duration calculations</li>
+  <li>Impacts cost calculations (hourly rates)</li>
+  <li>Must be explicit for tool conversions</li>
+</ul>
+
+<p><strong>Default:</strong> 8 hours (if not specified in v1.2+)</p>
+
+<h3 id="106-resource-leveling">10.6 Resource Leveling</h3>
+
+<p>Resource leveling prevents resource overallocation by delaying tasks to smooth resource usage.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">configuration</span><span class="pi">:</span>
+  <span class="na">resource_leveling</span><span class="pi">:</span>
+    <span class="na">enabled</span><span class="pi">:</span> <span class="no">false</span>                    <span class="c1"># Enable/disable leveling</span>
+    <span class="na">method</span><span class="pi">:</span> <span class="s">automatic|manual</span>          <span class="c1"># automatic or manual</span>
+    <span class="na">preserve_constraints</span><span class="pi">:</span> <span class="no">true</span>        <span class="c1"># Keep hard constraints</span>
+    <span class="na">max_iterations</span><span class="pi">:</span> <span class="m">1000</span>              <span class="c1"># For automatic leveling</span>
+
+<span class="na">resources</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">john_d</span>
+    <span class="na">can_be_leveled</span><span class="pi">:</span> <span class="no">true</span>              <span class="c1"># Can be leveled (default)</span>
+
+<span class="na">tasks</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">task_001</span>
+    <span class="na">can_level</span><span class="pi">:</span> <span class="no">true</span>                   <span class="c1"># Participates in leveling</span>
+    <span class="na">leveling_delay</span><span class="pi">:</span> <span class="s">2d</span>                <span class="c1"># Delay from leveling algorithm</span>
+</code></pre></div></div>
+
+<p><strong>Resource Leveling Algorithm:</strong></p>
+<ol>
+  <li>Identify over-allocated resources (usage &gt; availability)</li>
+  <li>Delay tasks (respecting dependencies and constraints)</li>
+  <li>Reduce resource over-allocation</li>
+  <li>Preserve task relationships and hard constraints</li>
+</ol>
+
+<p><strong>Leveling Settings:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">enabled</code>: Activate/deactivate leveling</li>
+  <li><code class="language-plaintext highlighter-rouge">method</code>:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">automatic</code>: Algorithm applies leveling (read-only delay output)</li>
+      <li><code class="language-plaintext highlighter-rouge">manual</code>: User specifies delays explicitly</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">preserve_constraints</code>: If true, hard constraints (must start on X) preserved</li>
+  <li><code class="language-plaintext highlighter-rouge">max_iterations</code>: Max iterations for automatic leveling</li>
+</ul>
+
+<p><strong>Output:</strong></p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">tasks</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">task_001</span>
+    <span class="na">leveling_delay</span><span class="pi">:</span> <span class="s">3d</span>                <span class="c1"># Delay applied by leveling</span>
+</code></pre></div></div>
+
+<p><strong>Considerations:</strong></p>
+<ul>
+  <li>Leveling may extend project end date</li>
+  <li>Respects critical path constraints</li>
+  <li>May impact resource utilization</li>
+  <li>Can be disabled per task/resource</li>
+</ul>
+
+<hr />
+
+<h2 id="11-extensions">11. Extensions</h2>
+
+<p>Custom properties can be added to any YAML block. Parsers should preserve unknown properties for round-trip compatibility.</p>
+
+<h2 id="12-change-log">12. Change Log</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Version</th>
+      <th>Date</th>
+      <th>Changes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.0</td>
+      <td>2024-10-30</td>
+      <td>Initial specification</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">Project Markdown (ProjMD)</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Project Markdown (ProjMD)</li><li><a class="u-email" href="mailto:sivarajd@gmail.com">sivarajd@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/sivarajd"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">sivarajd</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>The Project Markdown (ProjMD) is a human-readable, text-based format for representing project management data. It uses markdown syntax extended with structured data blocks to capture all essential project information including tasks, resources, schedules, dependencies, and more.</p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
